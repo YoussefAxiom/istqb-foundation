@@ -5,7 +5,7 @@
 | Test plan | done | `test-plan.md` |
 | Four design techniques applied | done | `test-design-techniques.md`, coverage printed by `check_cases.py` |
 | Test cases | done, 18 | `test-cases.csv`, validated in CI |
-| Checker | done | `check_cases.py`, 8 tests, found and fixed two malformed rows |
+| Checker | done | `check_cases.py`, 9 tests, found and fixed two malformed rows |
 | Certificate | done | MaharaTech, credential `mOovSwqkX6`, image in `certificate/` |
 | Execution | not in this repository | the executed run lives in the software-testing-concepts-techniques repository |
 

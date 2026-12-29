@@ -37,7 +37,7 @@ It earned its place immediately. On its first real run it found two malformed ro
 
 ```bash
 python check_cases.py test-cases.csv   # exits 1 and names the problem
-python -m unittest -v                  # 8 tests on the checker
+python -m unittest -v                  # 9 tests on the checker
 ```
 
 ## Interview question
