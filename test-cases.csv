@@ -1,0 +1,19 @@
+id,title,technique,feature,preconditions,steps,test_data,expected_result,priority
+TC-01,Login with a registered email and the correct password,Equivalence partitioning,Login,Signed out,"1. Open /login 2. Enter a registered email and its password 3. Click Login","a real account",User reaches the account page,High
+TC-02,Login with a registered email and a wrong password,Equivalence partitioning,Login,Signed out,"1. Open /login 2. Enter a registered email and a wrong password 3. Click Login","qa.probe.2026@example.com / WrongPass123","Stays on /login and shows ""Your email or password is incorrect!""",High
+TC-03,Login with an email that is not registered,Equivalence partitioning,Login,Signed out,"1. Open /login 2. Enter an unknown email and any password 3. Click Login","nobody@example.com / Passw0rd!",Same message as TC-02, no hint about which field is wrong,Medium
+TC-04,Login with a string that is not an email,Equivalence partitioning,Login,Signed out,"1. Open /login 2. Enter notanemail and any password 3. Click Login","notanemail / Passw0rd!",Rejected: either a field-level message or the same generic message,Medium
+TC-05,Search with an empty term,Boundary value analysis,Search,On /products,"1. Leave the search field empty 2. Submit",(empty),No crash; catalogue unchanged or a clean empty result,Medium
+TC-06,Search with a single character,Boundary value analysis,Search,On /products,"1. Enter one character 2. Submit",a,Some result or a clean empty result,Low
+TC-07,Search with a term that matches nothing,Boundary value analysis,Search,On /products,"1. Enter zzzqqq 2. Submit",zzzqqq,Zero products and a message the user can act on,High
+TC-08,Search with a 200 character term,Boundary value analysis,Search,On /products,"1. Paste a 200 character string 2. Submit",200 characters,No crash and no server error page,Low
+TC-09,Open the cart with nothing in it,State transition,Cart,Empty cart,"1. Open /view_cart",,Cart is empty and the page says so with a way back to the catalogue,High
+TC-10,Add a product to an empty cart,State transition,Cart,Empty cart,"1. Open a product 2. Click Add to cart 3. Open the cart",Blue Top Rs. 500,One line, quantity 1, line total equals the catalogue price,High
+TC-11,Change a cart line quantity to 3,State transition,Cart,One line in the cart,"1. Open the cart 2. Set the quantity to 3",3,Line total becomes 3 x the unit price,High
+TC-12,Remove the only cart line,State transition,Cart,One line in the cart,"1. Open the cart 2. Delete the line",,Cart returns to empty,Medium
+TC-13,Reload the cart page with one line in it,State transition,Cart,One line in the cart,"1. Reload /view_cart",,The line is still there,Medium
+TC-14,Signup with every field empty,Decision table,Signup,Signed out,"1. Open /login 2. Click Create Account with all fields empty",(empty),Blocked and the first missing field is named,High
+TC-15,Signup with an email that already has an account,Decision table,Signup,Signed out,"1. Enter a name and an existing email 2. Continue",existing email,Blocked with a message saying the email is already registered,High
+TC-16,Signup with a missing password,Decision table,Signup,Signed out,"1. Enter a new name and a new email 2. Leave the password empty 3. Continue",name + new email,Blocked and the password field is named,Medium
+TC-17,Product detail matches the catalogue tile,Integration,Catalogue,"Catalogue loaded","1. Note the name and price of a tile 2. Open that product",first tile,The same name and the same price on the detail page,High
+TC-18,Brand filter counts add up to the catalogue,Data validation,Catalogue,Catalogue loaded,"1. Read every brand count in the sidebar 2. Add them up 3. Compare with the number of products shown",sidebar counts,The counts sum to the total product count,Low
