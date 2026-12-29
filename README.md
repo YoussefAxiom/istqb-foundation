@@ -28,3 +28,20 @@ The cases are designed, not executed, in this repository. The execution side, wi
 ## Why the plan is written this way
 
 A one-person test effort on a public practice site does not need a 40-page IEEE plan. It needs the parts that change decisions: what is in scope, what "good enough" means, which risks are worth the time, and what has to be true before testing starts. The plan here keeps those four and drops the rest.
+
+## The checker
+
+`check_cases.py` validates the set instead of trusting it: required columns, unique ids, a known technique and priority, a non-empty expected result, and which of the four syllabus design techniques the set never uses.
+
+It earned its place immediately. On its first real run it found two malformed rows: `TC-03` and `TC-10` each had a comma inside the expected result without quotes, so those rows carried 10 and 11 fields instead of 9 and every later column shifted. Both are fixed in the committed CSV, and CI now runs the checker on every push.
+
+```bash
+python check_cases.py test-cases.csv   # exits 1 and names the problem
+python -m unittest -v                  # 8 tests on the checker
+```
+
+## Interview question
+
+**You designed 18 cases with four techniques. How do you know the set is enough, and what does the count not tell you?**
+
+The count tells you nothing. What makes the set defensible is coverage by design technique and by feature, with the exit criteria written before running anything - here every one of the four syllabus techniques is used, and every reachable feature has at least one case. What it still does not tell you: whether the expected results (the oracle) are right, and whether a path nobody thought about is untested. A green set is evidence of care, not of correctness.
