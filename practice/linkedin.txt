@@ -1,0 +1,3 @@
+العنوان: Test design techniques as code: partitions, boundaries, decision tables
+الوصف: ISTQB test-design techniques implemented as generators, with a branch-coverage checker and unit tests.
+المهارات: Software Testing, ISTQB, Test Design, Python
