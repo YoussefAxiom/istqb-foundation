@@ -15,5 +15,5 @@
 | --- | --- | --- |
 | Uploaded | done | this repository |
 | Explained | done | the plan states scope, risks, entry and exit criteria; the design file maps each technique to a feature |
-| Practiced | done | 18 cases designed from the techniques, and a checker that validates the set |
-| Mastered | **not claimed** | would need the designed set executed and a defect found by design rather than by clicking around |
+| Practiced | **not recorded** | the rule is that this level needs Youssef to have solved an exercise himself; nothing stored here is evidence of that |
+| Mastered | **not recorded** | needs evidence beyond the level above, and the cell stays empty without it |
