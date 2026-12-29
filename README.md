@@ -45,3 +45,14 @@ python -m unittest -v                  # 8 tests on the checker
 **You designed 18 cases with four techniques. How do you know the set is enough, and what does the count not tell you?**
 
 The count tells you nothing. What makes the set defensible is coverage by design technique and by feature, with the exit criteria written before running anything - here every one of the four syllabus techniques is used, and every reachable feature has at least one case. What it still does not tell you: whether the expected results (the oracle) are right, and whether a path nobody thought about is untested. A green set is evidence of care, not of correctness.
+
+## A worked test sheet and a defect report
+
+Two documents that turn the techniques into something a team can use:
+
+- [`input-field-test-sheet.md`](input-field-test-sheet.md) - one input field (the catalogue search) designed with equivalence partitions and boundary values, and the cases that fall out of it.
+- [`defect-report.md`](defect-report.md) - a complete report, filled with the one real observation from the executed session in the sibling repository, and filed as an observation rather than a defect because the expectation was arguable.
+
+## Interview question: what is the difference between an error, a defect and a failure?
+
+An **error** is the human mistake - a developer writes `>=` where `>` was meant. A **defect** is that mistake in the code: the wrong comparison now exists in a build. A **failure** is a defect executing and producing a wrong observable result, such as a search that returns one product too many. The chain matters because the three are found in different places: a review finds the defect before it ships, a test finds the failure, and neither of them tells you who made the error - which is why a good report describes the failure and its evidence, not the person.
